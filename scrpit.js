@@ -1,8 +1,8 @@
 function getComputerChoice() {
     let dice = Math.random()
-    if(dice < 0.333) {
+    if(dice < 0.3333333) {
         return 'rock'
-    } else if(dice > 0.333 && dice < 0.666) {
+    } else if(dice > 0.3333333 && dice < 0.6666666) {
         return 'paper'
     } else {
         return 'scissors'
@@ -17,31 +17,44 @@ function getHumanChoice() {
 let computerScore = 0
 let humanScore = 0
 
-const computerSelection = getComputerChoice()
-const humanSelection = getHumanChoice()
 
 function playRound(humanChoice, computerChoice) {
     if(humanChoice === computerChoice) {
-        console.log('It\'s a tie!')
+        alert('It\'s a tie!')
     } else if(humanChoice == 'rock' && computerChoice == 'paper') {
-        console.log('You lose! Paper beats Rock!')
+        alert('You lose! Paper beats Rock!')
         computerScore++
     } else if(humanChoice == 'rock' && computerChoice == 'scissors') {
-        console.log('You win! Rock beats Scissors!')
+        alert('You win! Rock beats Scissors!')
         humanScore++
     } else if(humanChoice == 'paper' && computerChoice == 'rock') {
-        console.log('You win! Paper beats Rock!')
+        alert('You win! Paper beats Rock!')
         humanScore++
     } else if(humanChoice == 'paper' && computerChoice == 'scissors') {
-        console.log('You lose! Scissors beat Paper!')
+        alert('You lose! Scissors beat Paper!')
         computerScore++
     } else if(humanChoice == 'scissors' && computerChoice == 'rock') {
-        console.log('You lose! Rock beats Scissors!')
+        alert('You lose! Rock beats Scissors!')
         computerScore++
     } else {
-        console.log('You win! Scissors beat paper!')
+        alert('You win! Scissors beat paper!')
         humanScore++
     }
 }
 
-playRound(humanSelection, computerSelection)
+
+for(let i = 0; i <= 5; i++) {
+    if(i < 5) {
+        playRound(getHumanChoice(), getComputerChoice())
+    } else {
+        if(humanScore > computerScore) {
+            alert(`You win! Your score is ${humanScore}, Computer score is ${computerScore}.`)
+        } else if(humanScore < computerScore) {
+            alert(`You lose! Your score is ${humanScore}, Computer score is ${computerScore}.`)
+        } else {
+            alert(`Tie! Your score is ${humanScore}, Computer score is ${computerScore}.`)
+        }
+    }
+}
+
+
