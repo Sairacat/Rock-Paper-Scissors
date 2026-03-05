@@ -1,20 +1,41 @@
 let computerScore = 0
 let humanScore = 0
 let isActive = true
+let humanSelection
+
+
+const humanscoreDisplay = document.querySelector('.humanscore')
+const computerscoreDisplay = document.querySelector('.computerscore')
+humanscoreDisplay.textContent = humanScore
+computerscoreDisplay.textContent = computerScore
+
 
 const display = document.querySelector('div')
-const buttons = document.querySelectorAll('button')
-const result = document.createElement('p')
-const score = document.createElement('p')
-const final = document.createElement('p')
-score.innerText =
-`Human socre is ${humanScore}
- Computer score is ${computerScore}`
-display.appendChild(result)
-display.appendChild(score)
-display.appendChild(final)
+const buttons = document.querySelectorAll('.humanselect')
+const play = document.querySelector('.play')
+const restart = document.querySelector('.restart')
+const result = document.querySelector('.result')
+const final = document.querySelector('.final')
+
+
 buttons.forEach(function(button) {
-    button.addEventListener('click', playRound)
+    button.addEventListener('click', function(e) {
+        humanSelection = e.target.textContent.toLowerCase()
+        let isClicked = e.target.classList.contains('active')
+        buttons.forEach(btn => btn.classList.remove('active'))
+        if(!isClicked) {
+            e.target.classList.add('active')
+        }
+    })
+})
+play.addEventListener('click', playRound)
+restart.addEventListener('click', function() {
+    humanScore = 0
+    computerScore = 0
+    updateScore()
+    isActive = true
+    humanSelection = ''
+    final.textContent = ''
 })
 
 
@@ -31,30 +52,29 @@ function getComputerChoice() {
 }
 
 function updateScore() {
-    score.innerText =
-    `Human socre is ${humanScore}
-     Computer score is ${computerScore}`
+    humanscoreDisplay.textContent = humanScore
+    computerscoreDisplay.textContent = computerScore
 }
 
 
 function playRound(e) {
     if(!isActive) return 
     let computerChoice = getComputerChoice()
-    if(e.target.textContent.toLowerCase() === computerChoice) {
+    if(humanSelection === computerChoice) {
         result.textContent = 'It\'s a draw!'
-    } else if(e.target.textContent.toLowerCase() == 'rock' && computerChoice == 'paper') {
+    } else if(humanSelection == 'rock' && computerChoice == 'paper') {
         result.textContent = 'You lose! Paper beats Rock!'
         computerScore++
-    } else if(e.target.textContent.toLowerCase() == 'rock' && computerChoice == 'scissors') {
+    } else if(humanSelection == 'rock' && computerChoice == 'scissors') {
         result.textContent = 'You win! Rock beats Scissors!'
         humanScore++
-    } else if(e.target.textContent.toLowerCase() == 'paper' && computerChoice == 'rock') {
+    } else if(humanSelection == 'paper' && computerChoice == 'rock') {
         result.textContent = 'You win! Paper beats Rock!'
         humanScore++
-    } else if(e.target.textContent.toLowerCase() == 'paper' && computerChoice == 'scissors') {
+    } else if(humanSelection == 'paper' && computerChoice == 'scissors') {
         result.textContent = 'You lose! Scissors beat Paper!'
         computerScore++
-    } else if(e.target.textContent.toLowerCase() == 'scissors' && computerChoice == 'rock') {
+    } else if(humanSelection == 'scissors' && computerChoice == 'rock') {
         result.textContent = 'You lose! Rock beats Scissors!'
         computerScore++
     } else {
@@ -65,13 +85,14 @@ function playRound(e) {
     updateScore()
     
 
-    if(humanScore === 5) {
-    final.textContent = `Your score is ${humanScore}, computer score is ${computerScore}. You are winner!`
-    isActive = false
-    } else if(computerScore === 5) {
-    final.textContent = `Your score is ${humanScore}, computer score is ${computerScore}. Computer is the winner!`
-    isActive = false
-    }
+    if(humanScore === 5 || computerScore === 5) {
+        isActive = false
+        if(humanScore > computerChoice) {
+            final.textContent = `${humanScore} : ${computerScore} You win!`
+        } else {
+            final.textContent = `${humanScore} : ${computerScore} You lose!`
+        }
+}
 }
 
 

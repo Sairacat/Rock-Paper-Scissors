@@ -4,21 +4,50 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
+    <link rel="stylesheet" href="./style.css">
     <script src="./scrpit.js" defer></script>
-    <style>
-        div {
-            width: 500px;
-            height: 300px;
-            background-color: aquamarine;
-            padding: 25px;
-        }
-    </style>
 </head>
 <body>
-   <div>
-    <button>Rock</button>
-    <button>Paper</button>
-    <button>Scissors</button>
-   </div> 
+    <div class="title border">ROCK, PAPER AND SCISSORS</div>
+
+    <div class="bigboard border">
+      <div class="vsboard">
+         <div class="human ">YOU</div>
+         <div class="computer ">COMPUTER</div>
+      </div>
+      <div class="scoreboard">
+         <div class="humanscore"></div>
+         <div>-</div>
+         <div class="computerscore"></div>
+      </div>
+    </div>
+
+
+    <div class="choiceboard">
+      <div>BEST TO FIVE!</div>
+      <div>MAKE A CHOICE</div>
+
+      <div class="selection">
+         <button class="humanselect border float-shadow">Rock</button>
+         <button class="humanselect border float-shadow">Paper</button>
+         <button class="humanselect border float-shadow">Scissors</button>
+      </div>
+
+      <div>SELECT A BUTTON!</div>
+      <div>AND CLICK PLAY!</div>
+
+      <div class="playboard">
+         <button class="play border float-shadow">PLAY</button>
+         <button class="restart border float-shadow">RESTART</button>
+      </div>
+    </div>
+
+    <div class="result border"></div>
+    <div class="final border"></div>
+
+    
+
+
+   
 </body>
 </html>

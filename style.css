@@ -1,0 +1,147 @@
+body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 0;
+    min-height: 100vh;
+}
+
+.title {
+    padding: 20px;
+    margin: 15px;
+    height: 80px;
+    width: 240px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    font-size: x-large;
+    font-family: 'Times New Roman', Times, serif;
+    
+}
+
+.vsboard {
+    display: flex;
+    width: 280px;
+    font-family: 'Times New Roman', Times, serif;
+}
+
+.human {
+    padding: 20px;
+    margin-left: 25px;
+    margin-right: 50px;    
+}
+
+.computer {
+    padding: 20px;
+
+}
+
+
+.border {
+    border: 3px solid aquamarine;
+    border-radius: 16px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.scoreboard {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    padding: 20px;
+    width: 240px;
+    height: 40px;
+    font-size: x-large;
+    font-family: 'Times New Roman', Times, serif;
+    
+}
+
+.bigboard {
+    margin-bottom: 15px;
+}
+
+.selection {
+    display: flex;
+    padding: 0px;
+    justify-content: space-between;
+    width: 280px;
+    margin: 20px;
+}
+
+.humanselect {
+    background-color: white;
+    padding: 5px 10px;
+    font-size: 20px;
+    font-family: 'Times New Roman', Times, serif;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.playboard {
+    display: flex;
+    justify-content: space-between;
+    height: 40px;
+    width: 280px;
+    margin: 20px;
+}
+
+.play, 
+.restart {
+    background-color: white;
+    padding: 5px 10px;
+    font-size: 20px;
+    font-family: 'Times New Roman', Times, serif;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.choiceboard {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 280px;
+    padding: 0px;
+    font-family: 'Times New Roman', Times, serif;
+}
+
+.result {
+    width: 240px;
+    height: 40px;
+    padding: 20px;
+    font-family: 'Times New Roman', Times, serif;
+    font-size: 20px;
+    text-align: center;
+}
+
+.final {
+    width: 280px;
+    height: 20px;
+    margin: 20px;
+    padding: 0px;
+    font-family: 'Times New Roman', Times, serif;
+    font-size: 10px;
+    text-align: center;
+}
+
+
+
+
+
+
+
+
+
+.float-shadow {
+    transition: all 0.3s ease;
+}
+
+.float-shadow:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 12px rgba(0, 0, 0, 0.2);
+    background-color: aquamarine;
+    cursor: pointer;
+}
+
+.active {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 12px rgba(0, 0, 0, 0.2);
+    background-color: aquamarine;
+}
